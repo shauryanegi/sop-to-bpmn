@@ -70,9 +70,11 @@ class EndEvent(ProcessElement):
 class Task(ProcessElement):
     """Represents a BPMN Task (activity)."""
     def __init__(self, id: str, name: str):
+        # Strip trailing periods for cleaner task names
+        clean_name = name.rstrip('.')
         super().__init__(
             id=id,
-            name=name,
+            name=clean_name,
             element_type=ElementType.TASK
         )
         self.width = 100

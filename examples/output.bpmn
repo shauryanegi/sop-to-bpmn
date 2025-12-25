@@ -4,7 +4,7 @@
     <bpmn:startEvent id="start_1" name="Start">
       <bpmn:outgoing>flow_1</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:task id="task_2" name="Receive customer support email.">
+    <bpmn:task id="task_2" name="Receive customer support email">
       <bpmn:incoming>flow_1</bpmn:incoming>
       <bpmn:outgoing>flow_2</bpmn:outgoing>
     </bpmn:task>
@@ -13,11 +13,11 @@
       <bpmn:outgoing>flow_3</bpmn:outgoing>
       <bpmn:outgoing>flow_4</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:task id="task_4" name="assign to Billing Queue.">
+    <bpmn:task id="task_4" name="assign to Billing Queue">
       <bpmn:incoming>flow_3</bpmn:incoming>
       <bpmn:outgoing>flow_5</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="task_5" name="assign to General Support Queue.">
+    <bpmn:task id="task_5" name="assign to General Support Queue">
       <bpmn:incoming>flow_4</bpmn:incoming>
       <bpmn:outgoing>flow_6</bpmn:outgoing>
     </bpmn:task>
@@ -26,11 +26,11 @@
       <bpmn:incoming>flow_6</bpmn:incoming>
       <bpmn:outgoing>flow_7</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:task id="task_7" name="Send acknowledgment email to customer.">
+    <bpmn:task id="task_7" name="Send acknowledgment email to customer">
       <bpmn:incoming>flow_7</bpmn:incoming>
       <bpmn:outgoing>flow_8</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="task_8" name="Close the triage step.">
+    <bpmn:task id="task_8" name="Close the triage step">
       <bpmn:incoming>flow_8</bpmn:incoming>
       <bpmn:outgoing>flow_9</bpmn:outgoing>
     </bpmn:task>
