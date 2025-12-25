@@ -2,6 +2,21 @@
 
 A Python tool that transforms Standard Operating Procedure (SOP) documents (.docx) into BPMN 2.0 XML files for visualization in tools like [bpmn.io](https://bpmn.io).
 
+## Approach
+
+I approached this problem by breaking it into three distinct, swappable stages:
+
+1. **Parse**: Extract structured steps from the DOCX document
+2. **Detect**: Identify decision points and build an internal process model
+3. **Generate**: Convert the model to BPMN 2.0 XML with layout coordinates
+
+The key insight is that the **intermediate representation (IR)** decouples parsing from generation. This means:
+- The parser can be swapped for PDF, Markdown, or any other format
+- The decision detector can be improved with NLP/LLM without touching other code
+- The generator can be enhanced for better layout independently
+
+I chose **pattern-based detection** (regex) for decisions because it's transparent, debuggable, and sufficient for structured SOPs. For production, this could be augmented with LLM-based interpretation for ambiguous cases.
+
 ## Architecture
 
 ```
@@ -47,7 +62,11 @@ pip install -r requirements.txt
 ## Usage
 
 ```bash
-python -m sop_to_bpmn.main examples/input_sop.docx -o examples/output.bpmn
+# Basic usage
+python -m sop_to_bpmn.main examples/input_sop.docx -o output.bpmn
+
+# Verbose mode (shows parsing details)
+python -m sop_to_bpmn.main examples/input_sop.docx -o output.bpmn -v
 ```
 
 ## Key Assumptions
@@ -60,7 +79,7 @@ python -m sop_to_bpmn.main examples/input_sop.docx -o examples/output.bpmn
 
 ## Example
 
-**Input SOP:**
+**Input SOP (`examples/input_sop.docx`):**
 ```
 1. Receive customer support email.
 2. Check if the issue is billing-related.
@@ -70,7 +89,7 @@ python -m sop_to_bpmn.main examples/input_sop.docx -o examples/output.bpmn
 6. Close the triage step.
 ```
 
-**Output BPMN:**
+**Output BPMN (`examples/output.bpmn`):**
 - Start Event → "Receive customer support email"
 - Exclusive Gateway → "Billing-related?"
   - Yes → "Assign to Billing Queue"
@@ -92,7 +111,7 @@ python -m sop_to_bpmn.main examples/input_sop.docx -o examples/output.bpmn
 - **PDF support**: OCR-based extraction from scanned documents
 - **Schema validation**: Full BPMN 2.0 XSD validation
 - **Smart layout**: Force-directed or hierarchical layout algorithms
-- **Interactive mode**: CLI wizard for ambiguous step interpretation
+- **Unit tests**: pytest suite covering edge cases
 
 ## Project Structure
 
