@@ -10,16 +10,28 @@ A Python tool that transforms Standard Operating Procedure (SOP) documents (.doc
 │                 │    │                 │    │      (IR)       │    │                 │
 └─────────────────┘    └─────────────────┘    └─────────────────┘    └─────────────────┘
                                                                               │
-                                                                              ▼
-                                                                     ┌─────────────────┐
-                                                                     │  BPMN 2.0 XML   │
-                                                                     └─────────────────┘
+                              ┌────────────────────┐                          ▼
+                              │  pipeline.py       │                 ┌─────────────────┐
+                              │  (orchestration)   │────────────────▶│  BPMN 2.0 XML   │
+                              └────────────────────┘                 └─────────────────┘
+                                       ▲
+                              ┌────────┴────────┐
+                              │   main.py       │
+                              │  (thin CLI)     │
+                              └─────────────────┘
 ```
+
+### Design Rationale
+
+- **`main.py` is intentionally thin** — only CLI arg parsing, then delegates to `pipeline.py`
+- **`pipeline.py` contains reusable orchestration** — can be called from web services, APIs, or tests
+- **Each module is independently swappable** — swap parser for PDF, improve detector with LLM, etc.
 
 ### Components
 
 | Module | Purpose | Extension Point |
 |--------|---------|-----------------|
+| `pipeline.py` | Orchestrates parse → detect → generate | Add caching, async, etc. |
 | `parser.py` | Extract steps from DOCX | Swap for PDF, Markdown, etc. |
 | `decision_detector.py` | Identify if/then logic | Improve with NLP/LLM |
 | `models.py` | Internal representation | Add sub-processes, pools |
@@ -88,11 +100,12 @@ python -m sop_to_bpmn.main examples/input_sop.docx -o examples/output.bpmn
 sop-to-bpmn/
 ├── sop_to_bpmn/
 │   ├── __init__.py
+│   ├── pipeline.py         # Core orchestration (reusable)
 │   ├── models.py           # Data classes for process elements
 │   ├── parser.py           # DOCX parsing
 │   ├── decision_detector.py # If/then pattern detection
 │   ├── bpmn_generator.py   # XML generation
-│   └── main.py             # CLI entry point
+│   └── main.py             # Thin CLI wrapper
 ├── examples/
 │   ├── input_sop.docx      # Sample SOP
 │   └── output.bpmn         # Generated output
