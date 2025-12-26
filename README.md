@@ -90,6 +90,8 @@ python -m sop_to_bpmn.main examples/input_sop.docx -o output.bpmn -v
 ```
 
 **Output BPMN (`examples/output.bpmn`):**
+![BPMN Output Diagram](examples/output_diagram.png)
+
 - Start Event → "Receive customer support email"
 - Exclusive Gateway → "Billing-related?"
   - Yes → "Assign to Billing Queue"
